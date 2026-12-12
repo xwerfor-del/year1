@@ -379,6 +379,9 @@ th{background:var(--soft);font-weight:700}
 .pdfb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .pdfb .btn{background:var(--bg);box-shadow:none;border:1.5px solid var(--ln);flex-direction:column;gap:4px;padding:10px 4px;font-size:13px;text-align:center;min-height:64px;justify-content:center;text-decoration:none;color:var(--ink)}
 .pdfb .btn .i{width:20px;height:20px;color:var(--c)}
+.pnote{display:block;text-align:center;color:var(--mu);font-size:13px;margin-top:10px}
+#sheet .btn[disabled]{opacity:.45}
+#sheet .col .btn .i{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -586,7 +589,7 @@ settings:()=>{const th=ST.th||'auto';return`<div class="head"><h2 class="ink-h">
 };
 const secsHTML=(v,s)=>{const st=v.st||'learn',sec=v.sec||TBf(s)[st][0][0];return`<div class="secs">${TBf(s)[st].map(([k,l])=>`<button data-sec="${k}" aria-pressed="${k===sec}">${l}${k==='wrong'&&wrongs(s.id).length?' ('+wrongs(s.id).length+')':''}</button>`).join('')}</div>`};
 const T={
-files:(v,s)=>`<p class="gint">ملفات PDF جاهزة: بتفتحها، بتطبعها، أو بتبعتها عالواتساب.</p><div class="fcard"><b>📚 الملف الشامل</b><small>كل ال${PL(s)} بملف واحد</small>${pdfBtns(s,'all')}</div>${s.lec.map((l,i)=>`<div class="fcard"><b>${UNIT(s)} ${i+1}: ${l.t}</b>${pdfBtns(s,i+1)}</div>`).join('')}`,
+files:(v,s)=>`<p class="gint">اكبس على أي ملف: بتطبعه، بتبعته عالواتساب، أو بتحفظه على جوالك.</p><div class="fcard"><b>📚 الملف الشامل</b><small>كل ال${PL(s)} بملف واحد</small>${pdfBtns(s,'all')}</div>${s.lec.map((l,i)=>`<div class="fcard"><b>${UNIT(s)} ${i+1}: ${l.t}</b>${pdfBtns(s,i+1)}</div>`).join('')}`,
 gen:(v,s)=>{const g=(ST.gs||{})[s.id]||{};return`<p class="gint">مسائل بأرقام جديدة كل مرة. بتكتب جوابك، والموقع بيصحّحه وبيوريك الحل خطوة بخطوة.</p><div class="lst stag"><button class="row" id="gall"><span class="n">${ic('shuffle')}</span><span class="tx"><b>مسائل من كل المحاضرات</b><small>نوع عشوائي كل مرة</small></span><span class="st">ابدأ</span></button>${s.lec.map((l,i)=>l.gen?`<button class="row" data-g="${i}"><span class="n">${i+1}</span><span class="tx"><b>${l.t}</b><small>${l.gen.map(k=>GEN[k].n).join(' · ')}</small></span><span class="st">${g[i]?g[i]+' صح':'ابدأ'}</span></button>`:'').join('')}</div>`},
 fx:(v,s)=>`<div class="noprint" style="display:flex;justify-content:flex-end;margin-bottom:10px"><button class="btn" id="pr">${ic('print')} طباعة</button></div><div class="fxs">${s.fx.map(([h,rows])=>`<div class="card fxc"><h3>${h}</h3>${rows.map(([n,fm,nt])=>`<div class="fxr"><b>${n}</b><div class="fxm">${fm}</div>${nt?`<small>${nt}</small>`:''}</div>`).join('')}</div>`).join('')}</div>`,
 read:(v,s)=>`<div class="src">${s.src}</div><div class="lst stag">${s.lec.map((l,i)=>{const r=Math.min(read(s.id,i),l.cards.length),n=l.cards.length;return`<button class="row" data-r="${i}"><span class="n">${i+1}</span><span class="tx"><b>${l.t}</b><small>${n} بطاقات</small></span><span class="st ${r>=n?'ok':''}">${r>=n?ic('check')+'خلصت':r?r+' من '+n:'ابدأ'}</span></button>`}).join('')}</div>`,
@@ -723,7 +726,26 @@ function bindQ(v,s){const x=v.list[v.i],qq0=x.q;
 /* ===== organisation: lecture-first subject page + lecture hub ===== */
 const PDFT=[['s','ملخص الشرح'],['a','أسئلة محلولة'],['q','أسئلة بدون حل']];
 const pdfName=(s,k,t)=>`${s.name} - ${k==='all'?'الملف الشامل':UNIT(s)+' '+k} - ${PDFT.find(x=>x[0]===t)[1]}.pdf`;
-const pdfBtns=(s,k)=>`<div class="pdfb">${PDFT.map(([t,l])=>`<a class="btn" href="${s.id}-${k}-${t}.pdf" target="_blank" rel="noopener" download="${pdfName(s,k,t)}">${ic('dl')}${l}</a>`).join('')}</div>`;
+const pdfBtns=(s,k)=>`<div class="pdfb">${PDFT.map(([t,l])=>`<button class="btn" data-pdf="${s.id}-${k}-${t}.pdf" data-pn="${pdfName(s,k,t)}">${ic('dl')}${l}</button>`).join('')}</div>`;
+/* PDF sheet: never open the PDF inside the app (no way back on iPhone) */
+let PF=null;
+function pdfSheet(url,name){
+ PF={url,name,file:null};
+ openSheet(`<div class="grab"></div><h3>${name.replace(/\.pdf$/,'')}</h3><p id="pst">عم جهّز الملف…</p><div class="col"><button class="btn pri" id="psh" disabled>${ic('print')} اطبع أو شارك</button><button class="btn" id="pdl" disabled>${ic('dl')} احفظ على جوالي</button><button class="btn" id="pcl">${ic('x')} سكّر</button></div><small class="pnote">من «اطبع أو شارك» بتلاقي: طباعة، واتساب، وحفظ بالملفات.</small>`);
+ $('#sheet').setAttribute('aria-label','ملف للطباعة');
+ const me=PF;
+ fetch(url).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{if(PF!==me)return;
+  me.file=new File([b],name,{type:'application/pdf'});
+  const ok=!!(navigator.canShare&&navigator.canShare({files:[me.file]}));
+  const st=$('#pst');if(!st)return;st.textContent='الملف جاهز';
+  const sh=$('#psh');if(ok)sh.disabled=false;else sh.remove();$('#pdl').disabled=false})
+ .catch(()=>{const st=$('#pst');if(st)st.textContent='ما قدرنا نجيب الملف، تأكد من النت وجرّب مرة تانية.'})}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-pdf]');if(b){sTap();pdfSheet(b.dataset.pdf,b.dataset.pn);return}
+ if(!PF||OV!=='sheet')return;
+ if(e.target.closest('#pcl')){closeOv();return}
+ if(e.target.closest('#psh')&&PF.file){navigator.share({files:[PF.file],title:PF.name}).catch(()=>{});return}
+ if(e.target.closest('#pdl')&&PF.file){const u=URL.createObjectURL(PF.file),a=document.createElement('a');a.href=u;a.download=PF.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('<span>نزل الملف، بتلاقيه بالتنزيلات أو بالملفات</span>',2600)}});
 const UNIT=s=>s.unit||'المحاضرة',PL=s=>({'الفصل':'فصول','الجزء':'أجزاء'})[UNIT(s)]||'محاضرات';
 const TOOLN={files:'الملفات للطباعة',read:'الشرح',vid:'الحلقات',fc:'بطاقات الحفظ',quiz:'الاختبارات',gen:'مسائل',sum:'الملخص للطباعة',fx:'القوانين',wrong:'أغلاطي'};
 function lecRow(s,l,i){const n=l.cards.length,r=Math.min(read(s.id,i),n),ep=s.vids&&s.vids[i];
@@ -899,7 +921,7 @@ function bindSheet(){const sh=$('#sheet');const g=sh.querySelector('#tgo'),s=sh.
  if(s)s.onclick=()=>{ST.tm=null;save();drawTimerBtn();closeOv()};
  if(b)b.onclick=()=>{ST.tm={end:Date.now()+BREAK,kind:'break'};save();drawTimerBtn();sh.querySelector('.sbody').innerHTML=sheetHTML();bindSheet()};
  if(l)l.onclick=()=>closeOv()}
-function closeSheet(){$('#sheet').classList.remove('on');$('#sheet').innerHTML=''}
+function closeSheet(){$('#sheet').classList.remove('on');$('#sheet').innerHTML='';PF=null;$('#sheet').setAttribute('aria-label','مؤقّت الفنجان')}
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeOv()});
 $('#btimer').onclick=()=>{sTap();openSheet()};
 setInterval(()=>{if(!ST.tm)return;const L=ST.tm.kind==='focus'?FOCUS:BREAK,ms=left();drawTimerBtn();
