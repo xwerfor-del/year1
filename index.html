@@ -965,7 +965,9 @@ setTimeout(()=>$('#splash').classList.add('out'),2300);
 $('#start').onclick=()=>{sTap();$('#welcome').classList.add('out');setTimeout(()=>$('#welcome').hidden=true,850);
  const p=ST.pos;if(p&&p.v&&p.v.v&&p.v.v!=='home'&&R[p.v.v]&&(!p.v.sid||S(p.v.sid))){const tab=['subjects','wrong','settings'].includes(p.v.v);HS=[{v:'home',m:'root'},{...p.v,m:tab?'tab':'push'}];HI=1;history.pushState({i:1},'');setTimeout(()=>show(HS[1],'fade',p.y||0),300)}
  else show(HS[0],'fade')};
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){const hadSW=!!navigator.serviceWorker.controller;let rl=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadSW||rl)return;rl=true;location.reload()});
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(()=>{})}
 }
 </script>
 </body>
