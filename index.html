@@ -196,6 +196,7 @@ body.focus .nav{transform:translateY(calc(100% + 40px))}
 .card{position:relative;overflow:hidden;background:var(--pn);border-radius:26px;padding:24px 22px;min-height:300px;box-shadow:var(--sh)}
 .card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(240px circle at var(--mx,50%) var(--my,-30%),color-mix(in srgb,var(--c) 12%,transparent),transparent 70%);opacity:0;transition:opacity var(--d3) var(--e)}
 .card.lit::after{opacity:1}
+.rep{display:block;width:auto;min-height:0;height:auto;line-height:1.6;white-space:nowrap;margin:16px 0 0 auto;background:none;border:1px solid var(--ln);color:var(--mu);font:inherit;font-size:12px;border-radius:99px;padding:4px 12px;cursor:pointer;opacity:.75}.rep:active{opacity:1}.disc{font-size:12px;opacity:.7;margin-top:6px}
 .lab{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 12px;margin-bottom:12px}
 .card h3{font-size:var(--f2);margin-bottom:10px}
 .k-def{box-shadow:inset 0 5px 0 var(--c),var(--sh)}.k-def .lab{background:var(--c);color:#fff}
@@ -398,6 +399,7 @@ th{background:var(--soft);font-weight:700}
 <h1>سَهَر</h1><div class="en2">◆ SAHAR ◆</div>
 <p class="tg">فنجانك ودفترك</p>
 <p class="sb">كل مواد سنة أولى إدارة أعمال بمكان واحد، مبنية على محاضرات جامعة المنارة</p>
+<p class="disc">مشروع شخصي من طالب، مو تابع رسمياً لجامعة المنارة</p>
 <button class="cta" id="start">ابدأ الدراسة <svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
 </div>
 <div class="wrap">
@@ -463,7 +465,8 @@ const days=d=>{const t=new Date(d),n=new Date();return Math.round((new Date(t.ge
 const cdTxt=d=>{if(!d)return'الموعد مو محدد';const k=days(d);return k>10?`باقي ${k} يوم`:k>2?`باقي ${k} أيام`:k===2?'باقي يومين':k===1?'الامتحان بكرا':k===0?'الامتحان اليوم':'خلص الامتحان'};
 const pct=s=>{let a=0,t=0;s.lec.forEach((l,i)=>{a+=Math.min(read(s.id,i),l.cards.length);t+=l.cards.length});return t?Math.round(a/t*100):0};
 const LAB={eg:'مثال',mis:'غلطة شائعة',steps:'حل خطوة بخطوة',def:'تعريف',idea:'فكرة',tbl:'جدول',tip:'نصيحة سريعة',warn:'انتبه',ex:'مثال رقمي',extra:'شرح إضافي، مو من المحاضرة',check:'تأكد من الدكتور'};
-const cardHTML=(c,cls='',ink=false)=>c[0]==='steps'?`<div class="card k-steps ${cls}"><span class="lab">${LAB.steps}</span><h3 ${ink?'class="ink-h"':''}>${c[1]}</h3><div class="tw"><div class="prob">${c[2]}</div><ol class="stp">${c[3].map(x=>`<li>${x}</li>`).join('')}</ol><div class="sans">${ic('check')} ${c[4]}</div></div></div>`:`<div class="card k-${c[0]} ${cls}"><span class="lab">${LAB[c[0]]}</span><h3 ${ink?'class="ink-h"':''}>${c[1]}</h3><div class="tw">${c[2]}</div></div>`;
+const REP=`<button class="rep noprint" data-rep aria-label="بلّغ عن غلط بهالبطاقة">بلّغ عن غلط</button>`;
+const cardHTML=(c,cls='',ink=false)=>c[0]==='steps'?`<div class="card k-steps ${cls}"><span class="lab">${LAB.steps}</span><h3 ${ink?'class="ink-h"':''}>${c[1]}</h3><div class="tw"><div class="prob">${c[2]}</div><ol class="stp">${c[3].map(x=>`<li>${x}</li>`).join('')}</ol><div class="sans">${ic('check')} ${c[4]}</div></div>${REP}</div>`:`<div class="card k-${c[0]} ${cls}"><span class="lab">${LAB[c[0]]}</span><h3 ${ink?'class="ink-h"':''}>${c[1]}</h3><div class="tw">${c[2]}</div>${REP}</div>`;
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const allQ=s=>s.lec.flatMap((l,li)=>l.q.map((q,qi)=>({q,li,id:li+'-'+qi})));
 const QN=()=>ST.qn===undefined?null:ST.qn;
@@ -616,7 +619,7 @@ function readInner(v,s,first){const l=s.lec[v.li],n=l.cards.length;
  if(v.i>=n)return`<div class="done in-fade"><div class="doneic">${ic('check')}</div><h2>خلصت ${LBL(s,v.li)}</h2><p>${l.t}</p><div class="col"><button class="btn pri" id="dq">اختبر حالك بهالمحاضرة</button><button class="btn" id="df">راجع بطاقات التعريفات</button>${v.li<s.lec.length-1?`<button class="btn" id="dn">المحاضرة ${v.li+2} ${ic('next')}</button>`:''}</div></div>`;
  return`<div class="meta"><span>${LBL(s,v.li)}: ${l.t}</span><span>${v.i+1} من ${n}</span></div><div class="prog"><i style="width:${(v.i+1)/n*100}%"></i></div><div id="rc">${cardHTML(l.cards[v.i],'',true)}</div>
  <div class="nav2"><button class="btn" id="pv" ${v.i?'':'disabled'}>${ic('back')} السابق</button><button class="btn pri" id="nx">${v.i<n-1?'التالي':'خلصت'} ${ic('next')}</button></div>`}
-function qInner(v,s){const x=v.list[v.i];return`<div class="card"><p class="q">${x.q[0]}</p><div class="ops">${x.ord.map((o,j)=>`<button class="op" data-o="${j}"><span class="k">${'أبجد'[j]}</span><span>${x.q[1][o]}</span></button>`).join('')}</div><div id="fb"></div></div>`}
+function qInner(v,s){const x=v.list[v.i];return`<div class="card"><p class="q">${x.q[0]}</p><div class="ops">${x.ord.map((o,j)=>`<button class="op" data-o="${j}"><span class="k">${'أبجد'[j]}</span><span>${x.q[1][o]}</span></button>`).join('')}</div><div id="fb"></div>${REP}</div>`}
 function startQuiz(s,list,label,key){list=list.map(x=>({...x,ord:shuf([0,1,2,3])}));nav({v:'play',sid:s.id,list,i:0,got:[],label,key})}
 function openRead(s,li,i){ST.last={sid:s.id,li};save();nav({v:'read',sid:s.id,li,i})}
 function enterSub(s,el,extra={}){const r=el.getBoundingClientRect();nav({v:'sub',sid:s.id,st:'learn',...extra},'push',{o:{x:Math.round(r.left+r.width/2),y:Math.round(r.top+r.height/2),c:s.color}})}
@@ -744,6 +747,10 @@ function pdfSheet(url,name){
   const sh=$('#psh');if(ok)sh.disabled=false;else sh.remove();$('#pdl').disabled=false})
  .catch(()=>{const st=$('#pst');if(st)st.textContent='ما قدرنا نجيب الملف، تأكد من النت وجرّب مرة تانية.'})}
 document.addEventListener('click',e=>{
+ const rp=e.target.closest('[data-rep]');if(rp){const cd=rp.closest('.card'),s=cur.sid&&S(cur.sid);
+  const parts=['سهر · بلاغ عن غلط',s?s.name||s.t||'':'',(s&&cur.li!=null)?LBL(s,cur.li):'',(cd.innerText||'').replace('بلّغ عن غلط','').replace(/\s+/g,' ').trim().slice(0,400),'الغلط هو: '];
+  const msg=parts.filter(Boolean).join('\n');const go=()=>{toast('<span><b>نسخنا تفاصيل البطاقة</b><br>الصقها برسالة على انستغرام واكتب الغلط</span>',3600);setTimeout(()=>window.open('https://ig.me/m/brocadd','_blank'),900)};
+  (navigator.clipboard?navigator.clipboard.writeText(msg):Promise.reject()).then(go,()=>{const t=document.createElement('textarea');t.value=msg;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove();go()});return}
  const b=e.target.closest('[data-pdf]');if(b){sTap();pdfSheet(b.dataset.pdf,b.dataset.pn);return}
  if(!PF||OV!=='sheet')return;
  if(e.target.closest('#pcl')){closeOv();return}
