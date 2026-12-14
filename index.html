@@ -327,6 +327,74 @@ th{background:var(--soft);font-weight:700}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border-radius:14px;padding:3px;gap:2px;flex:none}
 .seg button{min-height:36px;border-radius:12px;font-size:13px;padding:0 10px}
 .seg button[aria-pressed=true]{background:var(--gold);color:var(--bean);font-weight:700}
+
+/* ===== added: compact lists, tools, print grid, home cards, wide screens ===== */
+.lst.tight{gap:8px}
+.lr{padding:10px 14px;gap:12px;border-radius:16px}
+.lr .n{width:34px;height:34px;border-radius:11px;font-size:15px}
+.lr .tx b{font-weight:600;line-height:1.55;display:block}
+.lr.sel{box-shadow:0 0 0 2px var(--c),var(--sh)}
+.prg{flex:none;width:26px;height:26px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*360deg),var(--ln) 0);display:grid;place-items:center;position:relative}
+.prg::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--pn)}
+.prg.ok{background:var(--ok)}.prg.ok::before{display:none}
+.prg svg.i{position:relative;width:16px;height:16px;color:#fff;stroke-width:3}
+.cont2{background:color-mix(in srgb,var(--c) 10%,var(--pn));margin-top:2px}
+.cont2 .n{background:var(--c);color:#fff}.cont2 .tx b{color:var(--c)}
+.tgrid{display:grid;grid-template-columns:repeat(var(--tc,4),minmax(0,1fr));gap:8px;margin:0 0 14px}
+.tt{position:relative;display:grid;justify-items:center;align-content:center;gap:4px;background:var(--pn);border-radius:16px;padding:10px 4px;box-shadow:var(--sh);font-size:12.5px;font-weight:600;line-height:1.35;text-align:center;min-height:72px}
+.tt .i{width:22px;height:22px;color:var(--c)}
+.bdg{position:absolute;top:6px;left:8px;background:var(--bad);color:#fff;font-style:normal;font-size:11px;font-weight:700;border-radius:99px;padding:0 6px;line-height:18px}
+.shmini{position:sticky;top:calc(64px + env(safe-area-inset-top));height:0;z-index:6}
+.shmini>div{position:absolute;inset:0 0 auto 0;display:flex;align-items:center;gap:10px;background:var(--c);color:#fff;border-radius:16px;padding:8px 14px;box-shadow:0 10px 24px -14px #000a;font-size:var(--f4);opacity:0;transform:translateY(-10px);pointer-events:none;transition:opacity var(--d2) var(--e),transform var(--d2) var(--e)}
+.shmini>div b{font-family:var(--hd);font-size:var(--f3);flex:1}
+.shmini .pc{background:#ffffff33;border-radius:99px;padding:0 9px;font-weight:700}
+.shmini.on>div{opacity:1;transform:none}
+.spane:empty{display:none}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--pn);border-radius:16px;padding:4px;box-shadow:var(--sh);margin-bottom:14px}
+.seg3 button{min-height:44px;border-radius:12px;font-size:13.5px;font-weight:600;line-height:1.3}
+.seg3 button[aria-pressed=true]{background:var(--c);color:#fff}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fnum{display:grid;align-content:center;justify-items:center;gap:2px;background:var(--pn);border-radius:16px;box-shadow:var(--sh);padding:8px 6px;min-height:74px;text-align:center}
+.fnum b{font-size:22px;line-height:1.1;color:var(--c);font-family:var(--hd)}
+.fnum small{font-size:11.5px;color:var(--mu);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fnum.all{grid-column:1/-1;min-height:60px;background:color-mix(in srgb,var(--c) 10%,var(--pn))}
+.fnum.all b{font-size:var(--f3)}
+.hcards{display:grid;gap:10px;margin-top:22px}
+.hc{display:flex;align-items:center;gap:14px;width:100%;text-align:start;background:var(--pn);border-radius:22px;padding:14px 16px;box-shadow:var(--sh)}
+.hc .cv{flex:none;width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--sc) 13%,var(--pn));color:var(--sc)}
+.hc .cv .i{color:var(--sc)}
+.hc .tx{flex:1;min-width:0}
+.hc small{display:block;color:var(--mu);font-size:12.5px}
+.hc b{font-family:var(--hd);font-size:var(--f2);display:block;line-height:1.3}
+.hc .tx>span{display:block;color:var(--mu);font-size:var(--f4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc .cdn{flex:none;font-weight:700;color:var(--sc);font-size:var(--f4)}
+.instw[hidden]{display:none}
+@media(min-width:760px){
+ :root{--f1:40px;--f2:26px;--f3:18.5px;--f4:15.5px}
+ .wrap{max-width:900px}
+ .feat{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .fgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .tt{font-size:14px;min-height:84px}.tt .i{width:26px;height:26px}
+ .flip{min-height:400px}
+ .hcards{grid-template-columns:1fr 1fr}
+}
+@media(min-width:1000px){
+ main .wrap,.top .wrap{max-width:1260px}
+ main .wrap{padding-left:140px}
+ .view[data-v=read],.view[data-v=play],.view[data-v=res],.view[data-v=lec],.view[data-v=gp],.view[data-v=bank]{max-width:860px;margin-inline:auto}
+ .view[data-v=sub][data-sec] #sct{max-width:900px;margin-inline:auto}
+ .view[data-v=sub][data-sec] .toolh{max-width:900px;margin-inline:auto}
+ .sgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+ .spane .lh{margin-bottom:12px}
+ .shmini{display:none}
+ .view[data-v=home]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;align-items:start}
+ .view[data-v=home]>.hi{grid-column:1/-1}
+ .view[data-v=home]>.orb{grid-column:1;grid-row:2;width:min(44vw,520px)}
+ .view[data-v=home]>.hint{grid-column:1;grid-row:3}
+ .view[data-v=home]>.hcards{grid-column:2;grid-row:2;grid-template-columns:1fr;align-self:center;margin-top:0}
+ .view[data-v=home]>#sc{grid-column:2;grid-row:3}
+ .view[data-v=home] .scard{margin-top:0}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;transition-duration:1ms!important}}
 .bankh{text-align:center;padding:18px;border-radius:22px;background:var(--pn);box-shadow:var(--sh);margin-bottom:10px}.bankh h2{font-size:var(--f1)}.bankh p{margin:4px 0 0;color:var(--mu);font-size:var(--f4)}
 .bank h3{font-size:var(--f2);margin:24px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--c)}
@@ -400,6 +468,7 @@ th{background:var(--soft);font-weight:700}
 <p class="tg">فنجانك ودفترك</p>
 <p class="sb">كل مواد سنة أولى إدارة أعمال بمكان واحد، مبنية على محاضرات جامعة المنارة</p>
 <p class="disc">مشروع شخصي من طالب، مو تابع رسمياً لجامعة المنارة</p>
+<p class="disc">سَهَر مساعد للدراسة، والمرجع الأساسي هو محاضرة الدكتور. إذا لقيت غلط، بلّغ عنه من زر «بلّغ عن غلط».</p>
 <button class="cta" id="start">ابدأ الدراسة <svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
 </div>
 <div class="wrap">
@@ -409,16 +478,7 @@ th{background:var(--soft);font-weight:700}
 <div><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg><b>بطاقات تعريفات</b><small>اقلب البطاقة وتأكد إنك حافظ التعريف</small></div>
 <div><svg class="i" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg><b>اختبارات</b><small>أسئلة متل الامتحان، مع الشرح ودفتر أغلاطك</small></div>
 </div>
-<div class="ios">
-<h3>حوّله لتطبيق على الآيفون</h3>
-<ol>
-<li>افتح الموقع من <b>Safari</b>.</li>
-<li>اكبس زر المشاركة <svg class="i" viewBox="0 0 24 24" style="width:20px;height:20px;vertical-align:-4px"><path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> تحت الشاشة.</li>
-<li>اختار <b>«إضافة إلى الشاشة الرئيسية»</b>، وبعدين <b>«إضافة»</b>.</li>
-<li>هلق بتلاقي أيقونة سَهَر بين تطبيقاتك، وبتفتح ملء الشاشة وبتشتغل حتى بدون إنترنت.</li>
-</ol>
-<p class="note">التطبيق بيحفظ تقدّمك لحاله، منفصل عن Safari. فإذا بلّشت فيه، كمّل فيه.</p>
-</div>
+<div class="ios instw"></div>
 <p class="credit">صُنع بواسطة <b>علي الدلي</b></p>
 </div>
 </section>
@@ -545,7 +605,7 @@ function inkOut(o,cb){const k=$('#ink');k.style.background=o.c;k.style.setProper
  setTimeout(()=>{cb();k.className='shrink';setTimeout(()=>{if(k.className==='shrink')k.className=''},D3)},D1+20)}
 function show(v,dir='fade',y=0){cancelAnimationFrame(rafId);document.body.classList.remove('focus');clearTimeout(focusT);
  cur=v;const s=v.sid&&S(v.sid);setC(s);drawNav(navOf(v));$('#bback').hidden=v.m!=='push';
- const old=app.firstElementChild,nv=document.createElement('div');nv.className='view';nv.innerHTML=R[v.v](v,s);
+ const old=app.firstElementChild,nv=document.createElement('div');nv.className='view';nv.dataset.v=v.v;if(v.sec)nv.dataset.sec=v.sec;nv.innerHTML=R[v.v](v,s);
  if(old){if(dir==='none'||RM)old.remove();else{const r=old.getBoundingClientRect();old.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));Object.assign(old.style,{position:'fixed',top:r.top+'px',left:r.left+'px',width:r.width+'px',pointerEvents:'none',zIndex:0});old.className='view out-'+dir;setTimeout(()=>old.remove(),D2)}}
  app.appendChild(nv);V=nv;if(dir!=='none'&&!RM)nv.classList.add('in-'+dir);
  window.scrollTo(0,y);B[v.v]&&B[v.v](v,s)}
@@ -568,11 +628,11 @@ const STG=[['learn','تعلّم','الشرح والحلقات'],['train','تدر
 
 /* ===== views ===== */
 const R={
-home:()=>{const last=ST.last&&S(ST.last.sid);return`<div class="hi"><div><h2 class="ink-h">أهلاً بك</h2><p>لفّ الدائرة واختار مادة</p></div>${last?`<button class="cont" id="cont">${ic('play')}كمّل: ${last.name}</button>`:''}</div>
+home:()=>{const last=ST.last&&S(ST.last.sid);return`<div class="hi"><div><h2 class="ink-h">أهلاً بك</h2><p>لفّ الدائرة واختار مادة</p></div></div>
  <div class="orb" id="orb"><div class="beam"></div><div class="ring"></div><div class="ring2"></div>
  <div class="core"><svg viewBox="-100 -100 200 200" aria-hidden="true"><g class="wisp"><path d="M-30 -30q-9-10 0-20q9-10 0-20"/><path d="M-6 -34q-9-10 0-20q9-10 0-20"/><path d="M18 -30q-9-10 0-20q9-10 0-20"/></g>${LOGO(7)}<path class="st" d="M-30 -18 L-14 -40 L0 -28 L22 -62 M10 -62 H24 V-48" fill="none" stroke="#C98A3E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
  ${SUBJECTS.map((s,i)=>`<button class="node" data-i="${i}" style="--sc:${s.color}" aria-label="${s.name}"><span class="nb">${cov(s.id)}<span>${s.short}</span></span></button>`).join('')}</div>
- <p class="hint" id="hint">اكبس على أي مادة</p><div id="sc"></div><h3 class="lt">موادك</h3><div class="lst">${SUBJECTS.map(s=>`<button class="sub" style="--sc:${s.color}" data-s="${s.id}"><span class="cv">${cov(s.id)}</span><span class="tx"><b>${s.name}</b><span class="r2"><span>${s.lec.length} ${PL(s)}</span><span class="cd">${cdTxt(s.exam)}</span></span><span class="bar"><i style="width:${pct(s)}%"></i></span></span></button>`).join('')}</div>`},
+ <p class="hint" id="hint">اكبس على أي مادة</p><div id="sc"></div>${homeCards()}`},
 subjects:()=>`<div class="head"><h2 class="ink-h">المواد</h2><p>السنة الأولى · الفصل الأول</p></div><div class="lst stag">${SUBJECTS.map(s=>`<button class="sub" style="--sc:${s.color}" data-s="${s.id}"><span class="cv">${cov(s.id)}</span><span class="tx"><b>${s.name}</b><span class="r2"><span>${s.day}</span><span class="cd">${cdTxt(s.exam)}</span></span><span class="bar"><i style="width:${pct(s)}%"></i></span></span></button>`).join('')}</div>`,
 sub:(v,s)=>{if(!v.sec)return subHome(v,s);const p=pct(s),st=v.st||'learn',si=STG.findIndex(x=>x[0]===st);
  return`<div class="sh">${cov(s.id,'class="cover"')}<div class="top2"><div><h2 class="ink-h">${s.name}</h2><div class="en">${s.en}${s.code?' · '+s.code:''}</div></div><div class="cupw">${cupSVG(p,'#ffffffcc')}<span>${p}%</span></div></div>
@@ -600,11 +660,13 @@ settings:()=>{const th=ST.th||'auto';return`<div class="head"><h2 class="ink-h">
  <div class="set"><div><b>الحلقات بدون إنترنت</b><small id="dlst">نزّل كل الحلقات لتشوفها بدون نت</small></div><button class="btn" id="s-dl">${ic('dl')} نزّل</button></div>
  <div class="set"><div><b>ابدأ من جديد</b><small>بيمسح تقدّمك وأغلاطك</small></div><button class="btn" id="s-rst">امسح</button></div>
  <div class="empty" id="rq" hidden>متأكد؟ رح ينمسح كل شي.<div class="row2" style="justify-content:center"><button class="btn pri" id="rsy" style="--c:var(--bad);flex:0">إي امسح</button><button class="btn" id="rsn" style="flex:0">لا</button></div></div>
+ <div class="set"><div><b>تنبيه</b><small>سَهَر مساعد للدراسة، والمرجع الأساسي هو محاضرة الدكتور. إذا لقيت غلط، بلّغ عنه من زر «بلّغ عن غلط».</small></div></div>
+ <div class="ios instw" style="margin-top:0"></div>
  <p class="credit">سَهَر · صُنع بواسطة <b>علي الدلي</b></p></div>`}
 };
 const secsHTML=(v,s)=>{const st=v.st||'learn',sec=v.sec||TBf(s)[st][0][0];return`<div class="secs">${TBf(s)[st].map(([k,l])=>`<button data-sec="${k}" aria-pressed="${k===sec}">${l}${k==='wrong'&&wrongs(s.id).length?' ('+wrongs(s.id).length+')':''}</button>`).join('')}</div>`};
 const T={
-files:(v,s)=>`<p class="gint">اكبس على أي ملف: بتطبعه، بتبعته عالواتساب، أو بتحفظه على جوالك.</p><div class="fcard"><b>📚 الملف الشامل</b><small>كل ال${PL(s)} بملف واحد</small>${pdfBtns(s,'all')}</div>${s.lec.map((l,i)=>`<div class="fcard"><b>${LBL(s,i)}: ${l.t}</b>${pdfBtns(s,i+1)}</div>`).join('')}`,
+files:(v,s)=>{const ks=['all',...s.lec.map((_,i)=>i+1)];return`<p class="gint">اختار نوع الملف، وبعدين اكبس على ال${UNIT(s)} يلي بدك ياها.</p><div class="seg3">${PDFT.map(([t,l],j)=>`<button data-ft="${t}" aria-pressed="${j===0}">${l}</button>`).join('')}</div>${PDFT.map(([t],j)=>`<div class="fgrid" data-fg="${t}" ${j?'hidden':''}>${ks.map(k=>`<button class="fnum${k==='all'?' all':''}" data-pdf="${s.id}-${k}-${t}.pdf" data-pn="${pdfName(s,k,t)}"><b>${k==='all'?'الملف الشامل':k}</b><small>${k==='all'?'كل ال'+PL(s)+' بملف واحد':s.lec[k-1].t}</small></button>`).join('')}</div>`).join('')}<p class="gint" style="margin-top:12px">بتلاقي كمان ملفات كل ${UNIT(s)} جوا صفحتها.</p>`},
 gen:(v,s)=>{const g=(ST.gs||{})[s.id]||{};return`<p class="gint">مسائل بأرقام جديدة كل مرة. بتكتب جوابك، والموقع بيصحّحه وبيوريك الحل خطوة بخطوة.</p><div class="lst stag"><button class="row" id="gall"><span class="n">${ic('shuffle')}</span><span class="tx"><b>مسائل من كل المحاضرات</b><small>نوع عشوائي كل مرة</small></span><span class="st">ابدأ</span></button>${s.lec.map((l,i)=>l.gen?`<button class="row" data-g="${i}"><span class="n">${i+1}</span><span class="tx"><b>${l.t}</b><small>${l.gen.map(k=>GEN[k].n).join(' · ')}</small></span><span class="st">${g[i]?g[i]+' صح':'ابدأ'}</span></button>`:'').join('')}</div>`},
 fx:(v,s)=>`<div class="noprint" style="display:flex;justify-content:flex-end;margin-bottom:10px"><button class="btn" id="pr">${ic('print')} طباعة</button></div><div class="fxs">${s.fx.map(([h,rows])=>`<div class="card fxc"><h3>${h}</h3>${rows.map(([n,fm,nt])=>`<div class="fxr"><b>${n}</b><div class="fxm">${fm}</div>${nt?`<small>${nt}</small>`:''}</div>`).join('')}</div>`).join('')}</div>`,
 read:(v,s)=>`<div class="src">${s.src}</div><div class="lst stag">${s.lec.map((l,i)=>{const r=Math.min(read(s.id,i),l.cards.length),n=l.cards.length;return`<button class="row" data-r="${i}"><span class="n">${i+1}</span><span class="tx"><b>${l.t}</b><small>${n} بطاقات</small></span><span class="st ${r>=n?'ok':''}">${r>=n?ic('check')+'خلصت':r?r+' من '+n:'ابدأ'}</span></button>`}).join('')}</div>`,
@@ -663,7 +725,7 @@ function orbit(){const orb=q('#orb');if(!orb)return;const nodes=qq('.node'),N=no
 /* ===== binders ===== */
 let focusT=0;
 const B={
-home:()=>{qq('.sub[data-s]').forEach(b=>b.onclick=()=>{sTap();enterSub(S(b.dataset.s),b.querySelector('.cv'))});orbit();const c=q('#cont');if(c)c.onclick=()=>{const s=S(ST.last.sid);const li=ST.last.li;openRead(s,li,Math.min(read(s.id,li),s.lec[li].cards.length-1))}},
+home:()=>{qq('.sub[data-s],.hc[data-s]').forEach(b=>b.onclick=()=>{sTap();enterSub(S(b.dataset.s),b.querySelector('.cv'))});orbit();const hc=q('#hcont');if(hc)hc.onclick=()=>{sTap();const s=S(ST.last.sid),li=ST.last.li;openRead(s,li,Math.min(read(s.id,li),s.lec[li].cards.length-1))};const c=q('#cont');if(c)c.onclick=()=>{const s=S(ST.last.sid);const li=ST.last.li;openRead(s,li,Math.min(read(s.id,li),s.lec[li].cards.length-1))}},
 subjects:()=>{qq('[data-s]').forEach(b=>b.onclick=()=>{sTap();enterSub(S(b.dataset.s),b.querySelector('.cv'))})},
 sub:(v,s)=>{if(!v.sec)return bindSubHome(v,s);
  qq('[data-st]').forEach(b=>b.onclick=()=>{const st=b.dataset.st;if(st===(cur.st||'learn'))return;sTap();const oi=STG.findIndex(x=>x[0]===(cur.st||'learn')),ni=STG.findIndex(x=>x[0]===st);
@@ -686,7 +748,7 @@ settings:()=>{qq('[data-th]').forEach(b=>b.onclick=()=>{ST.th=b.dataset.th;save(
  q('#s-rx').onclick=e=>{ST.rx=ST.rx===false;save();e.currentTarget.setAttribute('aria-checked',ST.rx!==false);if(ST.rx!==false)sRX();else rxStop()};
  q('#s-tilt').onclick=async e=>{const b=e.currentTarget;if(ST.tilt){ST.tilt=false;save();b.setAttribute('aria-checked',false);document.documentElement.style.setProperty('--tilt','0deg');return}
   try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')return}ST.tilt=true;save();tiltOn();b.setAttribute('aria-checked',true)}catch(_){}};
- q('#s-rst').onclick=()=>q('#rq').hidden=false;q('#rsn').onclick=()=>q('#rq').hidden=true;
+ drawInst();q('#s-rst').onclick=()=>q('#rq').hidden=false;q('#rsn').onclick=()=>q('#rq').hidden=true;
  q('#rsy').onclick=()=>{const keep={th:ST.th,snd:ST.snd,rx:ST.rx,tilt:ST.tilt};ST=keep;save();nav({v:'home'},'tab')};
  q('#s-dl').onclick=async()=>{const st=q('#dlst');if(!('caches' in window)){st.textContent='جهازك ما بيدعم التنزيل';return}
   const fs=allEps().map(e=>e.f);let k=0;try{const c=await caches.open('sahar-video');for(const f of fs){st.textContent=`عم نزّل ${k+1} من ${fs.length}…`;const u=new URL(f,location.href).href;if(!(await c.match(u))){const r=await fetch(u);if(r.ok)await c.put(u,r)}k++}st.textContent='تمام، كل الحلقات صارت على جهازك'}catch(e){st.textContent='ما قدرت كمّل التنزيل، جرّب لما يكون النت أحسن'}}}
@@ -706,7 +768,8 @@ function bindSct(v,s){const sec=v.sec||TBf(s)[v.st||'learn'][0][0];
  const qall=q('#qall');if(qall)qall.onclick=()=>{const all=allQ(s);let p=prOf(s);if(!p||p.i>=all.length){p={o:shuf(all.map(x=>x.id)),i:0,ok:0};ST.pr[s.id]=p;save()}
   const byId=Object.fromEntries(all.map(x=>[x.id,x]));startQuiz(s,p.o.slice(p.i).map(id=>byId[id]).filter(Boolean),'تدرّب على كل البنك','pr:'+s.id)};
  const qw=q('#qw');if(qw)qw.onclick=()=>{const w=wrongs(s.id);startQuiz(s,shuf(allQ(s).filter(x=>w.includes(x.id))),'مراجعة أغلاطي',null)};
- const pr=q('#pr');if(pr)pr.onclick=()=>{try{window.print()}catch(e){}}}
+ const pr=q('#pr');if(pr)pr.onclick=()=>{try{window.print()}catch(e){}};
+ qq('[data-ft]').forEach(b=>b.onclick=()=>{sTap();const t=b.dataset.ft;qq('[data-ft]').forEach(x=>x.setAttribute('aria-pressed',x===b));qq('[data-fg]').forEach(g=>g.hidden=g.dataset.fg!==t)})}
 function bindFc(s){const list=fcList(cur,s),i=Math.min(cur.i||0,list.length-1);
  const go=(ni,d)=>{update({i:ni,list});part(q('#fcz'),fcInner(cur,s),d);sPage();bindFc(s)};
  q('#flip').onclick=()=>{sPage();q('#flip').classList.toggle('on')};
@@ -769,16 +832,27 @@ document.addEventListener('click',e=>{
 const UNIT=s=>s.unit||'المحاضرة',LBL=(s,i)=>(s.lec[i]&&s.lec[i].u)||UNIT(s)+' '+(i+1),PL=s=>({'الفصل':'فصول','الجزء':'أجزاء'})[UNIT(s)]||'محاضرات';
 const TOOLN={files:'الملفات للطباعة',read:'الشرح',vid:'الحلقات',fc:'بطاقات الحفظ',quiz:'الاختبارات',gen:'مسائل',sum:'الملخص للطباعة',fx:'القوانين',wrong:'أغلاطي'};
 const EPI=(s,i)=>s.vmap?(s.vmap[i]??-1):i;
-function lecRow(s,l,i){const n=l.cards.length,r=Math.min(read(s.id,i),n),ep=s.vids&&s.vids[EPI(s,i)];
- return`<button class="row" data-l="${i}"><span class="n">${i+1}</span><span class="tx"><b>${l.t}</b><small>${LBL(s,i)} · ${n} بطاقة · ${l.q.length} سؤال${ep?' · حلقة':''}${l.gen?' · مسائل':''}</small></span><span class="st ${r>=n?'ok':''}">${r>=n?ic('check')+'خلصت':r?r+' من '+n:ic('next')}</span></button>`}
-function subHome(v,s){const p=pct(s),w=wrongs(s.id).length,tl=[['quiz','quiz','الاختبارات','شامل، أو حسب '+UNIT(s)],['vid','play','الحلقات',s.vids?s.vids.length+' حلقات':'قريباً'],['fc','cards','بطاقات الحفظ','كل المصطلحات'],...(s.lec.some(l=>l.gen)?[['gen','calc','مسائل','أرقام جديدة كل مرة']]:[]),...(s.fx?[['fx','fx','القوانين','كلها بصفحة وحدة']]:[]),['wrong','wrong','أغلاطي',w?w+' سؤال لتراجعه':'ما في أغلاط'],['files','print','الملفات للطباعة','ملخص وأسئلة PDF']];
- return`<div class="sh">${cov(s.id,'class="cover"')}<div class="top2"><div><h2 class="ink-h">${s.name}</h2><div class="en">${s.en}${s.code?' · '+s.code:''}</div></div><div class="cupw">${cupSVG(p,'#ffffffcc')}<span>${p}%</span></div></div>
+function lecRow(s,l,i){const n=l.cards.length,r=Math.min(read(s.id,i),n),p=n?r/n:0;
+ return`<button class="row lr" data-l="${i}"><span class="n">${i+1}</span><span class="tx"><b>${l.t}</b></span><span class="prg${r>=n?' ok':''}" style="--p:${p}" role="img" aria-label="${r>=n?'خلصت':'قريت '+Math.round(p*100)+'%'}">${r>=n?ic('check'):''}</span></button>`}
+const TSHORT={quiz:'الاختبارات',vid:'الحلقات',fc:'بطاقات الحفظ',gen:'مسائل',fx:'القوانين',wrong:'أغلاطي',files:'الطباعة'};
+function subHome(v,s){const p=pct(s),w=wrongs(s.id).length,tl=['quiz','vid','fc',...(s.lec.some(l=>l.gen)?['gen']:[]),...(s.fx?['fx']:[]),'wrong','files'],TI={quiz:'quiz',vid:'play',fc:'cards',gen:'calc',fx:'fx',wrong:'wrong',files:'print'};
+ const mine=ST.last&&ST.last.sid===s.id&&s.lec[ST.last.li],nx=s.lec.findIndex((l,i)=>read(s.id,i)<l.cards.length),ci=mine?ST.last.li:(nx<0?0:nx);
+ return`<div class="sh" id="shb">${cov(s.id,'class="cover"')}<div class="top2"><div><h2 class="ink-h">${s.name}</h2><div class="en">${s.en}${s.code?' · '+s.code:''}</div></div><div class="cupw">${cupSVG(p,'#ffffffcc')}<span>${p}%</span></div></div>
  <div class="m"><span>${s.day}</span><b>${cdTxt(s.exam)}</b></div></div>
- <h3 class="lt">ال${PL(s)}</h3><div class="lst stag">${s.lec.map((l,i)=>lecRow(s,l,i)).join('')}</div>${s.soon?`<p class="gint soon">${s.soon}</p>`:''}
- <h3 class="lt">أدوات المادة</h3><div class="tools stag">${tl.map(([k,i,t,d])=>`<button class="tool" data-t="${k}">${ic(i)}<b>${t}</b><small>${d}</small></button>`).join('')}</div>
- <p class="srcs">${s.src}</p>`}
-function bindSubHome(v,s){qq('[data-l]').forEach(b=>b.onclick=()=>{sTap();nav({v:'lec',sid:s.id,li:+b.dataset.l})});
- qq('[data-t]').forEach(b=>b.onclick=()=>{sTap();const k=b.dataset.t,st={files:'rev',read:'learn',vid:'learn',fc:'train',quiz:'train',gen:'train',sum:'rev',fx:'rev',wrong:'rev'}[k];nav({v:'sub',sid:s.id,st,sec:k})})}
+ <div class="shmini" id="shm" aria-hidden="true"><div><b>${s.name}</b><span>${cdTxt(s.exam)}</span><span class="pc">${p}%</span></div></div>
+ <div class="tgrid" style="--tc:${tl.length<=5?tl.length:4}">${tl.map(k=>`<button class="tt" data-t="${k}">${ic(TI[k])}<span>${TSHORT[k]}</span>${k==='wrong'&&w?`<i class="bdg">${w}</i>`:''}</button>`).join('')}</div>
+ <div class="sgrid"><div class="scol">
+ <button class="row cont2" id="scont" data-c="${ci}"><span class="n">${ic('play')}</span><span class="tx"><b>${mine?'كمّل من وين وقفت':nx>0?'كمّل من أول '+UNIT(s)+' ما خلصتها':'ابدأ من هون'}</b><small>${LBL(s,ci)}: ${s.lec[ci].t}</small></span><span class="st">${ic('next')}</span></button>
+ <h3 class="lt">ال${PL(s)}</h3><div class="lst tight">${s.lec.map((l,i)=>lecRow(s,l,i)).join('')}</div>${s.soon?`<p class="gint soon">${s.soon}</p>`:''}
+ <p class="srcs">${s.src}<br>${DISC}</p></div><div class="spane" id="spane"></div></div>`}
+function bindSubHome(v,s){const pane=q('#spane');
+ const openPane=li=>{pane.innerHTML=lecHub({li},s);qq('.lr[data-l]').forEach(b=>b.classList.toggle('sel',+b.dataset.l===li));bindLec({li},s);
+  pane.querySelectorAll('[data-ln]').forEach(b=>b.onclick=()=>{sTap();openPane(+b.dataset.ln)})};
+ qq('.lr[data-l]').forEach(b=>b.onclick=()=>{sTap();const li=+b.dataset.l;if(WIDE.matches)openPane(li);else nav({v:'lec',sid:s.id,li})});
+ const c=q('#scont');if(c)c.onclick=()=>{sTap();const li=+c.dataset.c,n=s.lec[li].cards.length,r=read(s.id,li);if(r>=n)nav({v:'lec',sid:s.id,li});else openRead(s,li,r)};
+ if(WIDE.matches&&c)openPane(+c.dataset.c);
+ qq('[data-t]').forEach(b=>b.onclick=()=>{sTap();const k=b.dataset.t,st={files:'rev',read:'learn',vid:'learn',fc:'train',quiz:'train',gen:'train',sum:'rev',fx:'rev',wrong:'rev'}[k];nav({v:'sub',sid:s.id,st,sec:k})});
+ const sh=q('#shb'),mini=q('#shm');if(sh&&mini&&'IntersectionObserver' in window){const io=new IntersectionObserver(([en])=>mini.classList.toggle('on',!en.isIntersecting),{rootMargin:'-76px 0px 0px 0px'});io.observe(sh)}}
 function lecHub(v,s){const i=v.li,l=s.lec[i],n=l.cards.length,r=Math.min(read(s.id,i),n),ep=s.vids&&s.vids[EPI(s,i)],best=(ST.b||{})[s.id+i],N=s.lec.length;
  const row=(a,icn,t,d,st)=>`<button class="row act" data-a="${a}"><span class="n">${ic(icn)}</span><span class="tx"><b>${t}</b><small>${d}</small></span><span class="st">${st}</span></button>`;
  return`<div class="lh" style="--c:${s.color};background:${s.color}"><small>${s.name} · ${LBL(s,i)}${l.u?'':' من '+N}</small><h2>${l.t}</h2>${l.en?`<div class="en2">${l.en}</div>`:''}<div class="pg"><i style="width:${Math.round(100*r/n)}%"></i></div></div>
@@ -958,9 +1032,35 @@ let toT=0;function toast(html,ms=4200){const t=$('#toast');t.innerHTML=html;t.cl
 addEventListener('offline',()=>toast(`<svg viewBox="-100 -100 200 200">${LOGO(9)}</svg><span><b>انقطع النت، ولا يهمك</b><br>كمّل دراسة، كل شي محفوظ عندك</span>`));
 addEventListener('online',()=>toast(`<svg viewBox="-100 -100 200 200">${LOGO(9)}<path d="M-30 -18 L-14 -40 L0 -28 L22 -62 M10 -62 H24 V-48" fill="none" stroke="#C98A3E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>رجع النت</span>`,2200));
 
+
+/* ===== added: home cards, wide screens, install, keyboard ===== */
+const DISC='سَهَر مساعد للدراسة، والمرجع الأساسي هو محاضرة الدكتور. إذا لقيت غلط، بلّغ عنه من زر «بلّغ عن غلط».';
+const WIDE=matchMedia('(min-width:1000px)');
+const nextEx=()=>SUBJECTS.filter(s=>s.exam&&days(s.exam)>=0).sort((a,b)=>new Date(a.exam)-new Date(b.exam))[0];
+function homeCards(){const L=ST.last&&S(ST.last.sid),li=L?ST.last.li:0,ok=L&&L.lec[li],ne=nextEx();
+ return`<div class="hcards">${ok?`<button class="hc" id="hcont" style="--sc:${L.color}"><span class="cv">${ic('play')}</span><span class="tx"><small>كمّل من وين وقفت</small><b>${L.name}</b><span>${LBL(L,li)}: ${L.lec[li].t}</span></span></button>`:''}${ne?`<button class="hc" data-s="${ne.id}" style="--sc:${ne.color}"><span class="cv">${cov(ne.id)}</span><span class="tx"><small>الامتحان الجاي</small><b>${ne.name}</b><span>${ne.day}</span></span><span class="cdn">${cdTxt(ne.exam)}</span></button>`:''}</div>`}
+(WIDE.addEventListener?WIDE.addEventListener('change',()=>{if(!OV&&((cur.v==='sub'&&!cur.sec)||cur.v==='home'))show(cur,'none',scrollY)}):0);
+const UA=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),isAnd=/Android/i.test(UA),isMacSafari=/Macintosh/.test(UA)&&/Safari/.test(UA)&&!/Chrome|Chromium|Edg/.test(UA)&&!isIOS;
+const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let DIP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e;drawInst()});addEventListener('appinstalled',()=>{DIP=null;drawInst();toast('<span><b>تمام، صار سَهَر على جهازك</b></span>',2600)});
+function instHTML(){if(isApp())return'';const btn=DIP?`<button class="btn pri instb" style="--c:var(--gold);color:var(--bean);width:100%;margin:4px 0 8px">${ic('dl')} ثبّت سَهَر على جهازك</button>`:'';
+ const off='وبيفتح ملء الشاشة، وبيشتغل حتى بدون إنترنت.';
+ if(isIOS)return`<h3>حوّله لتطبيق على الآيفون أو الآيباد</h3><ol><li>افتح الموقع من <b>Safari</b>.</li><li>اكبس زر المشاركة ${ic('dl','style="width:20px;height:20px;vertical-align:-4px;transform:rotate(180deg)"')} تحت الشاشة (أو فوق على الآيباد).</li><li>اختار <b>«إضافة إلى الشاشة الرئيسية»</b>، وبعدين <b>«إضافة»</b>.</li><li>هلق بتلاقي أيقونة سَهَر بين تطبيقاتك، ${off}</li></ol><p class="note">التطبيق بيحفظ تقدّمك لحاله، منفصل عن Safari. فإذا بلّشت فيه، كمّل فيه.</p>`;
+ if(isAnd)return`<h3>حوّله لتطبيق على الأندرويد</h3>${btn}<ol><li>افتح الموقع من <b>Chrome</b>.</li><li>اكبس النقاط التلاتة ⋮ فوق.</li><li>اختار <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</li><li>هلق بتلاقي أيقونة سَهَر بين تطبيقاتك، ${off}</li></ol><p class="note">التطبيق بيحفظ تقدّمك لحاله، منفصل عن المتصفح. فإذا بلّشت فيه، كمّل فيه.</p>`;
+ return`<h3>حوّله لبرنامج على اللابتوب أو الكمبيوتر</h3>${btn}<ol>${isMacSafari?'<li>من Safari: افتح قائمة <b>ملف</b> (File) واختار <b>«إضافة إلى الشريط»</b> (Add to Dock).</li>':'<li>افتح الموقع من <b>Chrome</b> أو <b>Edge</b>.</li><li>اكبس أيقونة التثبيت بآخر شريط العنوان، أو من قائمة المتصفح اختار <b>«تثبيت سَهَر»</b>.</li>'}<li>بيصير سَهَر برنامج بنافذة لحاله، بتلاقيه بقائمة البرامج، ${off}</li></ol><p class="note">على الكمبيوتر فيك تستعمل الكيبورد: الأسهم للتنقل بين البطاقات، والأرقام من 1 لـ 4 لتختار الجواب، و Enter للسؤال التالي، والمسطرة لتقلب البطاقة، و Esc للرجوع.</p>`}
+function drawInst(){$$('.instw').forEach(e=>{const h=instHTML();e.innerHTML=h;e.hidden=!h;e.querySelectorAll('.instb').forEach(b=>b.onclick=async()=>{if(!DIP)return;sTap();DIP.prompt();try{await DIP.userChoice}catch(_){}DIP=null;drawInst()})})}
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const t=e.target;if(t&&t.closest&&t.closest('input,textarea,select'))return;
+ const k=e.key,AR={'١':'1','٢':'2','٣':'3','٤':'4'},kk=AR[k]||k;
+ if(k==='Escape'){if(OV){closeOv();e.preventDefault()}else if(cur.m==='push'){back();e.preventDefault()}return}
+ if(OV||!$('#welcome').hidden&&!$('#welcome').classList.contains('out'))return;
+ const hit=sel=>{const b=q(sel);if(b&&!b.disabled){b.click();e.preventDefault();return true}return false};
+ if(cur.v==='read'){if(k==='ArrowLeft')hit('#nx')||hit('#dn');else if(k==='ArrowRight')hit('#pv');else if(k===' '||k==='Enter'){if(!hit('.stpb')&&k==='Enter')hit('#nx')}}
+ else if(cur.v==='sub'&&cur.sec==='fc'){if(k===' '||k==='Enter')hit('#flip');else if(k==='ArrowLeft')hit('#fn');else if(k==='ArrowRight')hit('#fp')}
+ else if(cur.v==='play'){if(/^[1-4]$/.test(kk)){const o=qq('.op')[+kk-1];if(o&&!o.disabled){o.click();e.preventDefault()}}else if(k==='Enter'||k==='ArrowLeft')hit('#nq')}
+ else if(cur.v==='gp'){if(k==='ArrowLeft')hit('#gnew')}});
 /* ===== start ===== */
 if('scrollRestoration' in history)history.scrollRestoration='manual';
-applyTheme();
+applyTheme();drawInst();
 HS=[{v:'home',m:'root'}];HI=0;history.replaceState({i:0},'');show(HS[0],'none');
 setTimeout(()=>$('#splash').classList.add('out'),2300);
 $('#start').onclick=()=>{sTap();$('#welcome').classList.add('out');setTimeout(()=>$('#welcome').hidden=true,850);
