@@ -405,7 +405,7 @@ th{background:var(--soft);font-weight:700}
  .shmini{display:none}
  .view[data-v=home]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;align-items:start}
  .view[data-v=home]>.hi{grid-column:1/-1}
- .view[data-v=home]>.orb{grid-column:1;grid-row:2;width:min(44vw,520px)}
+ .view[data-v=home]>.orb,.view[data-v=home]>.hall{grid-column:1;grid-row:2;width:min(44vw,520px)}
  .view[data-v=home]>.hint{grid-column:1;grid-row:3}
  .view[data-v=home]>.hcards{grid-column:2;grid-row:2;grid-template-columns:1fr;align-self:center;margin-top:0}
  .view[data-v=home]>#sc{grid-column:2;grid-row:3}
@@ -604,6 +604,40 @@ h1,h2,.head h2,.ink-h,.sh h2,.scard h3,.sub b,.hc b{font-family:var(--hand)}
 @keyframes bkIn{from{opacity:0;transform:translateY(30px) rotate(-3deg)}to{opacity:1;transform:none}}
 @media (max-width:360px){.bk b{font-size:16px}.book{height:calc(176px - var(--dh))}}
 @media (prefers-reduced-motion:reduce){.book{animation:none}}
+
+/* ===== home: candle-lit library corridor ===== */
+.hall{position:relative;width:min(100%,460px);aspect-ratio:9/13.6;margin:16px auto 0;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px rgb(201 164 94/.35),0 0 0 5px var(--bg),0 0 0 6px rgb(201 164 94/.25),0 24px 40px -20px #000;isolation:isolate;transform-origin:50% 45%;transition:transform .55s cubic-bezier(.6,0,.4,1),filter .55s}
+.hbg{position:absolute;inset:-3%;background:url(hall.webp) 50% 46%/cover no-repeat;animation:hDrift 18s ease-in-out infinite alternate}
+.hall::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(60% 45% at 50% 46%,transparent 30%,rgb(10 6 3/.55) 100%),linear-gradient(rgb(10 6 3/.35),transparent 22%,transparent 72%,rgb(10 6 3/.6))}
+.hfl{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(30% 22% at 50% 45%,rgb(255 190 110/.28),transparent 70%);mix-blend-mode:screen;animation:flick 3.2s steps(1) infinite}
+@keyframes flick{0%{opacity:.75}12%{opacity:.95}20%{opacity:.7}33%{opacity:1}47%{opacity:.8}60%{opacity:.92}74%{opacity:.72}86%{opacity:1}}
+@keyframes hDrift{from{transform:scale(1.02)}to{transform:scale(1.07) translateY(-1%)}}
+.hlogo{position:absolute;left:50%;top:41%;transform:translate(-50%,-50%);z-index:2;display:grid;justify-items:center;gap:0;pointer-events:none;filter:drop-shadow(0 0 10px rgb(255 190 110/.6))}
+.hlogo svg{width:40px;height:40px;animation:hGlow 3s ease-in-out infinite alternate}
+.hlogo b{font-family:var(--hand);font-size:26px;line-height:1;color:#F6DFA8}
+@keyframes hGlow{from{opacity:.75}to{opacity:1}}
+.plq{position:absolute;z-index:3;min-height:0;padding:9px 8px 8px;display:grid;justify-items:center;gap:3px;text-align:center;border-radius:4px;color:#F4E3BE;
+ background-image:var(--noise),linear-gradient(180deg,#6B4126,#4A2B17);box-shadow:inset 0 0 0 1px rgb(0 0 0/.45),inset 0 0 0 3px rgb(201 164 94/.0),inset 0 0 0 4px rgb(201 164 94/.55),0 8px 14px -6px rgb(0 0 0/.75);
+ animation:plIn .7s calc(var(--j) * 90ms + 250ms) cubic-bezier(.22,1.2,.36,1) both, sway 4.5s calc(var(--j) * -.7s) ease-in-out infinite alternate;transform-origin:50% -14px}
+.plq .ch{position:absolute;left:50%;bottom:100%;width:34%;height:14px;margin-left:-17%;border:1.5px solid rgb(201 164 94/.7);border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0}
+.plq .cv{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--sc);color:color-mix(in srgb,var(--sc) 55%,#fff);background:rgb(0 0 0/.25)}
+.plq .cv svg{width:15px;height:15px}
+.plq b{font-family:var(--hand);font-weight:700;line-height:1.2;font-size:inherit;text-shadow:0 1px 0 #000}
+.plq:active{filter:brightness(1.25)}
+/* perspective: near plaques big at the edges, far ones small near the vanishing point */
+.p0{right:4%;top:62%;width:30%;font-size:15px}.p1{right:15%;top:35%;width:23%;font-size:12.5px}.p2{right:30%;top:20%;width:17%;font-size:10.5px;padding:6px 4px}
+.p3{left:4%;top:62%;width:30%;font-size:15px}.p4{left:15%;top:35%;width:23%;font-size:12.5px}.p5{left:30%;top:20%;width:17%;font-size:10.5px;padding:6px 4px}
+.p2 .cv,.p5 .cv{width:20px;height:20px}.p2 .cv svg,.p5 .cv svg{width:12px;height:12px}
+@keyframes plIn{from{opacity:0;transform:translateY(-14px) rotate(-4deg)}to{opacity:1;transform:none}}
+@keyframes sway{from{rotate:-1.6deg}to{rotate:1.6deg}}
+.hall.go{transform:scale(2.4);filter:brightness(1.3) blur(1px)}
+.hall.go .plq:not(.pick),.hall.go .hlogo{opacity:0;transition:opacity .3s}
+@media (prefers-reduced-motion:reduce){.hbg,.hfl,.plq,.hlogo svg{animation:none!important}.hall{transition:none}}
+/* welcome: reading nook */
+.hero{background-image:linear-gradient(rgb(20 11 6/.55),rgb(20 11 6/.35) 40%,rgb(20 11 6/.85)),url(nook.webp),var(--noise);background-size:cover,cover,auto;background-position:center,center 35%,0 0}
+/* subjects: books on the desk under the lamp */
+.shelf{position:relative;border-radius:10px;padding:22px 10px 2px;margin-top:10px;background:linear-gradient(rgb(15 9 5/.55),rgb(15 9 5/.25) 50%,rgb(15 9 5/.7)),url(desk.webp) center 70%/cover;box-shadow:0 0 0 1px rgb(201 164 94/.35),0 0 0 5px var(--bg),0 0 0 6px rgb(201 164 94/.25),0 24px 40px -20px #000}
+.shelf .plank:last-child{margin-bottom:14px}
 </style>
 <script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset identify setPersonProperties group getFeatureFlag isFeatureEnabled onFeatureFlags".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -783,11 +817,10 @@ const STG=[['learn','تعلّم','الشرح'],['train','تدرّب','البطا
 
 /* ===== views ===== */
 const R={
-home:()=>{const last=ST.last&&S(ST.last.sid);return`<div class="hi"><div><h2 class="ink-h">أهلاً بك</h2><p>لفّ الدائرة واختار مادة</p></div></div>
- <div class="orb" id="orb"><div class="beam"></div><div class="ring"></div><div class="ring2"></div>
- <div class="core"><svg viewBox="-100 -100 200 200" aria-hidden="true"><g class="wisp"><path d="M-30 -30q-9-10 0-20q9-10 0-20"/><path d="M-6 -34q-9-10 0-20q9-10 0-20"/><path d="M18 -30q-9-10 0-20q9-10 0-20"/></g>${LOGO(7)}<path class="st" d="M-30 -18 L-14 -40 L0 -28 L22 -62 M10 -62 H24 V-48" fill="none" stroke="#C98A3E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
- ${SUBJECTS.map((s,i)=>`<button class="node" data-i="${i}" style="--sc:${s.color}" aria-label="${s.name}"><span class="nb">${cov(s.id)}<span>${s.short}</span></span></button>`).join('')}</div>
- <p class="hint" id="hint">اكبس على أي مادة</p><div id="sc"></div>${homeCards()}`},
+home:()=>{const last=ST.last&&S(ST.last.sid);return`<div class="hi"><div><h2 class="ink-h">أهلاً بك</h2><p>امشي بالممر واختار مادة</p></div></div>
+ <div class="hall" id="hall"><div class="hbg"></div><div class="hfl"></div><div class="hlogo"><svg viewBox="-100 -100 200 200" aria-hidden="true"><path d="M-36 36 C-18 -4 8 -40 54 -68 C44 -32 22 -4 -8 20 C-18 28 -28 32 -36 36 Z M-36 36 L34 -46" fill="none" stroke="#F1D9A0" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg><b>سَهَر</b></div>
+ ${SUBJECTS.map((s,i)=>`<button class="plq p${i}" data-s="${s.id}" style="--sc:${s.color};--j:${i}" aria-label="${s.name}"><span class="cv">${cov(s.id)}</span><b>${s.name}</b><i class="ch"></i></button>`).join('')}</div>
+ <p class="hint" id="hint">اكبس على أي لوحة لتمشي لعندها</p><div id="sc"></div>${homeCards()}`},
 subjects:()=>{const H=[0,10,4,8,0,12],rows=[];for(let i=0;i<SUBJECTS.length;i+=3)rows.push(SUBJECTS.slice(i,i+3));let k=0;
  return`<div class="head"><h2 class="ink-h">المواد</h2><p>السنة الأولى · الفصل الأول</p></div><div class="shelf">${rows.map(r=>`<div class="srow">${r.map(s=>{const p=pct(s),j=k++;return`<button class="book" style="--sc:${s.color};--dh:${H[j%6]}px;--j:${j}" data-s="${s.id}" aria-label="${s.name} ${p}%"><span class="bk"><span class="cv">${cov(s.id)}</span><b>${s.name}</b><i class="orn">◆</i></span><span class="rib"><span>${p}%</span></span></button>`}).join('')}</div><div class="plank"></div>`).join('')}</div>`},
 sub:(v,s)=>{if(!v.sec)return subHome(v,s);const p=pct(s),st=v.st||'learn',si=STG.findIndex(x=>x[0]===st);
@@ -883,7 +916,7 @@ function orbit(){const orb=q('#orb');if(!orb)return;const nodes=qq('.node'),N=no
 /* ===== binders ===== */
 let focusT=0;
 const B={
-home:()=>{qq('.sub[data-s],.hc[data-s]').forEach(b=>b.onclick=()=>{sTap();enterSub(S(b.dataset.s),b.querySelector('.cv'))});orbit();const hc=q('#hcont');if(hc)hc.onclick=()=>{sTap();const s=S(ST.last.sid),li=ST.last.li;openRead(s,li,Math.min(read(s.id,li),s.lec[li].cards.length-1))};const c=q('#cont');if(c)c.onclick=()=>{const s=S(ST.last.sid);const li=ST.last.li;openRead(s,li,Math.min(read(s.id,li),s.lec[li].cards.length-1))}},
+home:()=>{qq('.sub[data-s],.hc[data-s]').forEach(b=>b.onclick=()=>{sTap();enterSub(S(b.dataset.s),b.querySelector('.cv'))});qq('.plq[data-s]').forEach(b=>b.onclick=()=>{sTap();hallGo(b)});orbit();const hc=q('#hcont');if(hc)hc.onclick=()=>{sTap();const s=S(ST.last.sid),li=ST.last.li;openRead(s,li,Math.min(read(s.id,li),s.lec[li].cards.length-1))};const c=q('#cont');if(c)c.onclick=()=>{const s=S(ST.last.sid);const li=ST.last.li;openRead(s,li,Math.min(read(s.id,li),s.lec[li].cards.length-1))}},
 subjects:()=>{qq('[data-s]').forEach(b=>b.onclick=()=>{sTap();enterSub(S(b.dataset.s),b.querySelector('.cv'))})},
 sub:(v,s)=>{if(!v.sec)return bindSubHome(v,s);
  qq('[data-st]').forEach(b=>b.onclick=()=>{const st=b.dataset.st;if(st===(cur.st||'learn'))return;sTap();const oi=STG.findIndex(x=>x[0]===(cur.st||'learn')),ni=STG.findIndex(x=>x[0]===st);
@@ -1268,6 +1301,10 @@ document.addEventListener('pointerdown',e=>{const h=e.target.closest('.sub,.node
 document.addEventListener('pointerdown',e=>{const t=e.target.closest('.sub,.row,.hc,.btn,.ep');if(!t||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=t.getBoundingClientRect(),d=document.createElement('i'),z=Math.max(r.width,r.height)*2.2;d.className='ink-dot';d.style.cssText=`left:${e.clientX-r.left}px;top:${e.clientY-r.top}px;width:${z}px;height:${z}px`;t.appendChild(d);setTimeout(()=>d.remove(),650)},{passive:true});
 
 document.addEventListener('click',e=>{const b=e.target.closest('.btn.pri');if(!b)return;b.classList.remove('stamped');void b.offsetWidth;b.classList.add('stamped')},true);
+
+function hallGo(b){const h=document.getElementById('hall'),sb=SUBJECTS.find(x=>x.id===b.dataset.s);if(!h||matchMedia('(prefers-reduced-motion: reduce)').matches){enterSub(sb,b.querySelector('.cv'));return}
+ const r=h.getBoundingClientRect(),p=b.getBoundingClientRect();h.style.transformOrigin=`${((p.left+p.width/2-r.left)/r.width*100).toFixed(1)}% ${((p.top+p.height/2-r.top)/r.height*100).toFixed(1)}%`;
+ b.classList.add('pick');h.classList.add('go');setTimeout(()=>enterSub(sb,b.querySelector('.cv')),430)}
 </script>
 </body>
 </html>
