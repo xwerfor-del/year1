@@ -1,9 +1,9 @@
-const V='sahar-v38';
+const V='sahar-v39';
 const SHELL=['./','./index.html','./manifest.json','./icon-180.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('sahar-v')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 async function ranged(req,resp){
-  const buf=await resp.arrayBuffer(),len=buf.byteLength,r=req.headers.get('range');
+  const buf=await resp.blob(),len=buf.size,r=req.headers.get('range');
   const h={'Content-Type':'video/mp4','Accept-Ranges':'bytes'};
   if(!r)return new Response(buf,{status:200,headers:{...h,'Content-Length':String(len)}});
   const m=/bytes=(\d*)-(\d*)/.exec(r);let s=m&&m[1]?+m[1]:0,en=m&&m[2]?+m[2]:len-1;
@@ -17,8 +17,8 @@ self.addEventListener('fetch',e=>{
   if(url.pathname.endsWith('.mp4')){
     e.respondWith((async()=>{
       const c=await caches.open('sahar-video');const key=url.origin+url.pathname;
-      let hit=await c.match(key);
-      if(!hit){try{const full=await fetch(key);if(full.ok){await c.put(key,full.clone());hit=full}else return full}catch(err){return new Response('',{status:504})}}
+      const hit=await c.match(key);
+      if(!hit){try{return await fetch(req)}catch(err){return new Response('',{status:504})}}
       return ranged(req,hit);
     })());return;
   }
