@@ -1,5 +1,5 @@
-const V='sahar-v45';
-const SHELL=['./','./index.html','./manifest.json','./hall.webp','./stk.webp','./cnd.webp','./quill.webp','./icon-180.png','./icon-192.png','./icon-512.png'];
+const V='sahar-v46';
+const SHELL=['./','./index.html','./manifest.json','./hall.webp','./stk.webp','./cnd.webp','./quill.webp','./door.webp','./icon-180.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('sahar-v')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 async function ranged(req,resp){
