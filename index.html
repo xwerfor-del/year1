@@ -662,16 +662,16 @@ body:has(.view[data-v=home])::before,body:has(.view[data-v=subjects])::before{di
 .spn.out{z-index:5;transform:perspective(900px) translateX(-10%) translateZ(40px) rotateY(-9deg);box-shadow:0 26px 30px -12px rgb(0 0 0/.85),0 0 0 1px rgb(0 0 0/.5);filter:brightness(1.18)}
 .stk.pulling .spn:not(.out){filter:brightness(.55);transition:filter .4s}
 .lbl{position:absolute;top:50%;transform:translate(-50%,-50%);height:80%;display:flex;align-items:center;gap:8px;padding:0 10px;white-space:nowrap;pointer-events:none;animation:lblIn 1s calc(var(--j) * 110ms + 250ms) ease-out both}
-.lbl::before{content:"";position:absolute;inset:-10% -14%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgb(10 5 3/.55),rgb(10 5 3/.25) 60%,transparent);filter:blur(2px)}
+.lbl::before{content:"";position:absolute;inset:-10% -14%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgb(12 6 3/.82),rgb(12 6 3/.5) 65%,transparent)}
 .lbl b,.lbl i{border-inline:0}
-.lbl b{position:relative;font-family:var(--hd);font-weight:700;line-height:1.1;letter-spacing:.3px;background:linear-gradient(180deg,#E9CD86 0%,#C99B47 45%,#8C6428 58%,#D8B36A 85%);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.93;filter:drop-shadow(0 -1px 0 rgb(0 0 0/.85)) drop-shadow(0 1px 0 rgb(255 214 140/.18))}
-.lbl b::after{content:"";position:absolute;inset:0;background:inherit;-webkit-background-clip:text;background-clip:text}
+.lbl b{position:relative;font-family:var(--hd);font-weight:700;line-height:1.1;letter-spacing:.3px;color:#E6C67E;text-shadow:0 -1px 0 rgb(0 0 0/.9),0 1px 0 rgb(255 220 150/.22),0 0 8px rgb(0 0 0/.85),0 0 2px #000}
+
 .lbl::after{display:none}
 .lbl .rule{width:1px;align-self:stretch;margin:12% 0;background:linear-gradient(transparent,#B8893E 25%,#B8893E 75%,transparent);opacity:.7;box-shadow:3px 0 0 -0px rgb(184 137 62/.55)}
 .lbl .cv{display:none}
 .home .lbl{font-size:clamp(15px,4.6vw,21px)}
 .cand .lbl{font-size:clamp(10.5px,3vw,14px);padding:0 8px;gap:4px;height:78%}
-@keyframes lblIn{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
+@keyframes lblIn{from{opacity:0}to{opacity:1}}
 @keyframes gild{0%,70%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
 .cglow{display:none}
 .cand .cglow{display:block;position:absolute;left:79%;top:58%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:4;background:radial-gradient(circle,rgb(255 190 100/.35),transparent 65%);mix-blend-mode:screen;animation:flick 2.6s steps(1) infinite}
