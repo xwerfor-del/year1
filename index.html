@@ -655,8 +655,8 @@ body:has(.view[data-v=home])::before,body:has(.view[data-v=subjects])::before{di
 .stk{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .stkimg,.spn{backface-visibility:hidden}
 .stk.home::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(90deg,rgb(0 0 0/.35),transparent 18%,transparent 82%,rgb(0 0 0/.35)),linear-gradient(transparent 85%,rgb(0 0 0/.5))}
-.stk.cand{margin-top:-46%}
-.stk.cand .stkimg{-webkit-mask-image:linear-gradient(transparent 0,#000 30%);mask-image:linear-gradient(transparent 0,#000 30%)}
+.stk.cand{margin-top:4px}
+.stk.cand .stkimg{-webkit-mask-image:linear-gradient(transparent 0,#000 14%);mask-image:linear-gradient(transparent 0,#000 14%)}
 .spn{position:absolute;z-index:3;min-height:0;padding:0;border-radius:2px;background-image:var(--img);background-repeat:no-repeat;transform-origin:100% 50%;transition:transform .45s cubic-bezier(.3,1.4,.5,1),box-shadow .45s,filter .45s}
 .spn:active{filter:brightness(1.12)}
 .spn.out{z-index:5;transform:perspective(900px) translateX(-10%) translateZ(40px) rotateY(-9deg);box-shadow:0 26px 30px -12px rgb(0 0 0/.85),0 0 0 1px rgb(0 0 0/.5);filter:brightness(1.18)}
@@ -670,11 +670,11 @@ body:has(.view[data-v=home])::before,body:has(.view[data-v=subjects])::before{di
 .lbl .rule{width:1px;align-self:stretch;margin:12% 0;background:linear-gradient(transparent,#B8893E 25%,#B8893E 75%,transparent);opacity:.7;box-shadow:3px 0 0 -0px rgb(184 137 62/.55)}
 .lbl .cv{display:none}
 .home .lbl{font-size:clamp(15px,4.6vw,21px)}
-.cand .lbl{font-size:clamp(10.5px,3vw,14px);padding:0 8px;gap:4px;height:78%}
+.cand .lbl{font-size:clamp(12px,3.4vw,15px);padding:0 6px;gap:5px;height:84%}
 @keyframes lblIn{from{opacity:0}to{opacity:1}}
 @keyframes gild{0%,70%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
 .cglow{display:none}
-.cand .cglow{display:block;position:absolute;left:79%;top:58%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:4;background:radial-gradient(circle,rgb(255 190 100/.35),transparent 65%);mix-blend-mode:screen;animation:flick 2.6s steps(1) infinite}
+.cand .cglow{display:block;position:absolute;left:79%;top:32%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:4;background:radial-gradient(circle,rgb(255 190 100/.35),transparent 65%);mix-blend-mode:screen;animation:flick 2.6s steps(1) infinite}
 /* welcome: quill & ink */
 .hero{background-image:linear-gradient(rgb(12 8 6/.35),rgb(12 8 6/.15) 35%,rgb(12 8 6/.88)),url(quill.webp);background-size:cover,cover;background-position:center,center 30%;min-height:100svh;border-radius:0;display:flex;flex-direction:column;justify-content:flex-end}
 .hero .logo{display:none}
@@ -683,6 +683,15 @@ body:has(.view[data-v=home])::before,body:has(.view[data-v=subjects])::before{di
 body:has(.view[data-v=home]) .top,body:has(.view[data-v=subjects]) .top{--bg:#1B120D;--pn:#261A14;--ink:#F2E7D8;--mu:#B3A291;--ln:#3A2C23;background:rgb(20 12 8/.82);color:#F2E7D8;border-color:#3A2C23}
 #reels{background:linear-gradient(rgb(8 5 3/.55),rgb(8 5 3/.75)),url(door.webp) center/cover #120a06!important}
 #reels video{background:transparent}
+
+/* ===== audit fixes v48 ===== */
+.row::before{display:none!important}
+.sh h2{white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+.sh .top2>div:first-child{min-width:0;flex:1}
+@keyframes hw{from{-webkit-clip-path:inset(-30px -60px -30px 100%);clip-path:inset(-30px -60px -30px 100%)}to{-webkit-clip-path:inset(-30px -60px -30px -60px);clip-path:inset(-30px -60px -30px -60px)}}
+.ringw{position:relative;width:46px;height:46px;flex:none;display:grid;place-items:center}
+.ringw .ring{position:absolute;inset:0;width:100%;height:100%}
+.ringw span{position:relative;font-size:11px;font-weight:800;color:#fff}
 </style>
 <script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset identify setPersonProperties group getFeatureFlag isFeatureEnabled onFeatureFlags".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -718,7 +727,7 @@ posthog.init('phc_ok9hL5kZsa3KbGUF5PEu6JaVXykeKt3DiDW5wYTNYu7M',{api_host:'https
 <div id="stars" aria-hidden="true"><i></i><i></i></div>
 <header class="top"><div class="wrap">
 <button class="ib" id="bback" aria-label="رجوع" hidden><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-<div class="brand"><svg viewBox="-100 -100 200 200" aria-hidden="true"><path d="M-36 36 C-18 -4 8 -40 54 -68 C44 -32 22 -4 -8 20 C-18 28 -28 32 -36 36 Z" fill="none" stroke="#C9A45E" stroke-width="9" stroke-linejoin="round"/><path d="M-36 36 L34 -46" fill="none" stroke="#C9A45E" stroke-width="7" stroke-linecap="round"/><path d="M-62 46 H-14 V64 Q-14 72 -22 72 H-54 Q-62 72 -62 64 Z" fill="none" stroke="#C9A45E" stroke-width="9" stroke-linejoin="round"/></svg>سَهَر</div>
+<div class="brand"><svg viewBox="-100 -100 200 200" aria-hidden="true"><path d="M-36 36 C-18 -4 8 -40 54 -68 C44 -32 22 -4 -8 20 C-18 28 -28 32 -36 36 Z" fill="none" stroke="#C9A45E" stroke-width="9" stroke-linejoin="round"/><path d="M-36 36 L34 -46" fill="none" stroke="#C9A45E" stroke-width="7" stroke-linecap="round"/><path d="M-62 46 H-14 V64 Q-14 72 -22 72 H-54 Q-62 72 -62 64 Z" fill="none" stroke="#C9A45E" stroke-width="9" stroke-linejoin="round"/></svg>سهر</div>
 <button class="ib" id="btimer" aria-label="مؤقّت الفنجان"></button>
 <button class="ib" id="bsearch" aria-label="بحث"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
 <button class="ib" id="btheme" aria-label="الوضع الليلي"></button>
@@ -733,7 +742,7 @@ posthog.init('phc_ok9hL5kZsa3KbGUF5PEu6JaVXykeKt3DiDW5wYTNYu7M',{api_host:'https
 
 <script>
 const STK_HOME={img:'stk.webp',w:673,h:1200,cls:'home',sp:[[2.8,12.0,13,95,38],[18.5,28.0,12,95,56],[28.2,39.4,10,95,79],[57.3,66.0,4,95,50],[66.4,74.8,2,97,50],[80.8,87.5,4,97,72]]};
-const STK_SUBS={img:'cnd.webp',w:900,h:1600,cls:'cand',sp:[[44.6,49.8,19,62,40],[49.9,55.0,14,62,38],[55.0,60.5,16,62,40],[60.6,66.5,15,62,40],[66.8,74.0,27,71,49],[74.3,81.6,22,70,46]]};
+const STK_SUBS={img:'cnd.webp',w:900,h:992,cls:'cand',sp:[[10.6,19.0,19,62,40],[19.2,27.4,14,62,38],[27.4,36.3,16,62,40],[36.5,46.0,15,62,40],[46.5,58.1,27,71,49],[58.5,70.3,22,70,46]]};
 function stackHTML(c){return`<div class="stk ${c.cls}" style="aspect-ratio:${c.w}/${c.h};--img:url(${c.img})"><div class="stkimg"></div>${c.sp.map(([y0,y1,x0,x1,lx],i)=>{const s=SUBJECTS[i];if(!s)return'';const w=x1-x0,h=y1-y0;
  return`<button class="spn" data-s="${s.id}" aria-label="${s.name}" style="--j:${i};--sc:${s.color};left:${x0}%;top:${y0}%;width:${w}%;height:${h}%;background-size:${(100/w*100).toFixed(2)}% ${(100/h*100).toFixed(2)}%;background-position:${(x0/(100-w)*100).toFixed(2)}% ${(y0/(100-h)*100).toFixed(2)}%"><span class="lbl" style="left:${(lx-x0)/w*100}%"><i class="rule"></i><b>${s.name}</b><i class="rule"></i></span></button>`}).join('')}<div class="cglow"></div></div>`}
 
@@ -783,6 +792,7 @@ const ic=(n,a='')=>`<svg class="i" viewBox="0 0 24 24" ${a}>${IC[n]}</svg>`;
 const cov=(id,a='class="i"')=>`<svg data-cov="${id}" ${a.replace(/class="/,'class="play ')} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${COV[id]}</svg>`;
 window.cov=cov;
 let uid=0;
+function ringSVG(p){const r=17,c=2*Math.PI*r,d=c*Math.max(0,Math.min(100,p))/100;return`<svg viewBox="0 0 40 40" class="ring"><circle cx="20" cy="20" r="${r}" fill="none" stroke="#ffffff40" stroke-width="3"/><circle cx="20" cy="20" r="${r}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="${d} ${c}" transform="rotate(-90 20 20)"/></svg>`}
 function cupSVG(p,col,{steam=true,stroke='#fff',w=2.4}={}){const id='cp'+(++uid),h=22*Math.max(0,Math.min(100,p))/100;
  return`<svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="${id}"><path d="M7 14H29V25Q29 34 19.5 34H16.5Q7 34 7 25Z"/></clipPath></defs><rect x="6" y="${34-h}" width="24" height="${h+1}" fill="${col}" clip-path="url(#${id})" style="transition:all .8s"/><path d="M7 14H29V25Q29 34 19.5 34H16.5Q7 34 7 25Z M29 17Q35 17 35 21.5Q35 26 29 26" fill="none" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"/>${steam&&p>0?`<path d="M14 10q-2-2.5 0-5M19 10q-2-2.5 0-5M24 10q-2-2.5 0-5" fill="none" stroke="${stroke}" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>`:''}</svg>`}
 const LOGO=(sw=7)=>`<path d="M-36 36 C-18 -4 8 -40 54 -68 C44 -32 22 -4 -8 20 C-18 28 -28 32 -36 36 Z M-36 36 L34 -46" fill="none" stroke="#A8813F" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>`;
@@ -878,7 +888,7 @@ home:()=>{const last=ST.last&&S(ST.last.sid);return`<div class="hi"><div><h2 cla
  <p class="hint" id="hint">اكبس على كعب أي كتاب</p><div id="sc"></div>${homeCards()}`},
 subjects:()=>`<div class="head"><h2 class="ink-h">المواد</h2><p>السنة الأولى · الفصل الأول</p></div>${stackHTML(STK_SUBS)}`,
 sub:(v,s)=>{if(!v.sec)return subHome(v,s);const p=pct(s),st=v.st||'learn',si=STG.findIndex(x=>x[0]===st);
- return`<div class="sh">${cov(s.id,'class="cover"')}<div class="top2"><div><h2 class="ink-h">${s.name}</h2><div class="en">${s.en}${s.code?' · '+s.code:''}</div></div><div class="cupw">${cupSVG(p,'#ffffffcc')}<span>${p}%</span></div></div>
+ return`<div class="sh">${cov(s.id,'class="cover"')}<div class="top2"><div><h2 class="ink-h">${s.name}</h2><div class="en">${s.en}${s.code?' · '+s.code:''}</div></div><div class="cupw ringw">${ringSVG(p)}<span>${p}%</span></div></div>
  </div>
  <div class="toolh"><h3>${TOOLN[v.sec]||''}</h3></div><div id="sct">${T[v.sec||TBf(s)[st][0][0]](v,s)}</div>`},
 lec:(v,s)=>lecHub(v,s),
@@ -899,7 +909,7 @@ settings:()=>{const th=ST.th||'auto';return`<div class="head"><h2 class="ink-h">
  <div class="set"><div><b>الألوان</b><small>التلقائي بيتغيّر مع وقت يومك: صبح، عصر، ليل</small></div><div class="seg">${[['auto','تلقائي'],['light','نهاري'],['dark','ليلي']].map(([k,l])=>`<button data-th="${k}" aria-pressed="${th===k}">${l}</button>`).join('')}</div></div>
  <div class="set"><div><b>الأصوات</b><small>صوت فنجان للجواب الصح، وورقة للبطاقات</small></div><button class="sw" role="switch" aria-checked="${ST.snd!==false}" id="s-snd" aria-label="الأصوات"></button></div>
  <div class="set"><div><b>رياكشنات مضحكة</b><small>مقطع صوت مضحك لما تجاوب صح أو غلط</small></div><button class="sw" role="switch" aria-checked="${ST.rx!==false}" id="s-rx" aria-label="رياكشنات مضحكة"></button></div>
- <div class="set"><div><b>البخار بيميل مع الموبايل</b><small>فنجان الرئيسية بيحس بحركة إيدك</small></div><button class="sw" role="switch" aria-checked="${!!ST.tilt}" id="s-tilt" aria-label="البخار"></button></div>
+ 
  <div class="set"><div><b>الحلقات بدون إنترنت</b><small id="dlst">نزّل كل الحلقات لتشوفها بدون نت</small></div><button class="btn" id="s-dl">${ic('dl')} نزّل</button></div>
  <div class="set"><div><b>ابدأ من جديد</b><small>بيمسح تقدّمك وأغلاطك</small></div><button class="btn" id="s-rst">امسح</button></div>
  <div class="empty" id="rq" hidden>متأكد؟ رح ينمسح كل شي.<div class="row2" style="justify-content:center"><button class="btn pri" id="rsy" style="--c:var(--bad);flex:0">إي امسح</button><button class="btn" id="rsn" style="flex:0">لا</button></div></div>
@@ -991,7 +1001,7 @@ wrong:()=>{qq('[data-qw]').forEach(b=>b.onclick=()=>{const s=S(b.dataset.qw),w=w
 settings:()=>{qq('[data-th]').forEach(b=>b.onclick=()=>{ST.th=b.dataset.th;save();applyTheme();qq('[data-th]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
  q('#s-snd').onclick=e=>{ST.snd=ST.snd===false;save();e.currentTarget.setAttribute('aria-checked',ST.snd!==false);sOK()};
  q('#s-rx').onclick=e=>{ST.rx=ST.rx===false;save();e.currentTarget.setAttribute('aria-checked',ST.rx!==false);if(ST.rx!==false)sRX();else rxStop()};
- q('#s-tilt').onclick=async e=>{const b=e.currentTarget;if(ST.tilt){ST.tilt=false;save();b.setAttribute('aria-checked',false);document.documentElement.style.setProperty('--tilt','0deg');return}
+ if(q('#s-tilt'))q('#s-tilt').onclick=async e=>{const b=e.currentTarget;if(ST.tilt){ST.tilt=false;save();b.setAttribute('aria-checked',false);document.documentElement.style.setProperty('--tilt','0deg');return}
   try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')return}ST.tilt=true;save();tiltOn();b.setAttribute('aria-checked',true)}catch(_){}};
  drawInst();q('#s-rst').onclick=()=>q('#rq').hidden=false;q('#rsn').onclick=()=>q('#rq').hidden=true;
  q('#rsy').onclick=()=>{const keep={th:ST.th,snd:ST.snd,rx:ST.rx,tilt:ST.tilt};ST=keep;save();nav({v:'home'},'tab')};
@@ -1084,7 +1094,7 @@ function lecRow(s,l,i){const n=l.cards.length,r=Math.min(read(s.id,i),n),p=n?r/n
 const TSHORT={tf:'صح وغلط',quiz:'اختيار من متعدد',vid:'الحلقات',fc:'بطاقات الحفظ',gen:'مسائل',fx:'القوانين',wrong:'أغلاطي',files:'الطباعة'};
 function subHome(v,s){const p=pct(s),w=wrongs(s.id).length,tl=['quiz',...(s.lec.some(l=>l.tf)?['tf']:[]),...(s.vids?['vid']:[]),'fc',...(s.lec.some(l=>l.gen)?['gen']:[]),...(s.fx?['fx']:[]),'wrong','files'],TI={tf:'check',quiz:'quiz',vid:'play',fc:'cards',gen:'calc',fx:'fx',wrong:'wrong',files:'print'};
  const mine=ST.last&&ST.last.sid===s.id&&s.lec[ST.last.li],nx=s.lec.findIndex((l,i)=>read(s.id,i)<l.cards.length),ci=mine?ST.last.li:(nx<0?0:nx);
- return`<div class="sh" id="shb">${cov(s.id,'class="cover"')}<div class="top2"><div><h2 class="ink-h">${s.name}</h2><div class="en">${s.en}${s.code?' · '+s.code:''}</div></div><div class="cupw">${cupSVG(p,'#ffffffcc')}<span>${p}%</span></div></div>
+ return`<div class="sh" id="shb">${cov(s.id,'class="cover"')}<div class="top2"><div><h2 class="ink-h">${s.name}</h2><div class="en">${s.en}${s.code?' · '+s.code:''}</div></div><div class="cupw ringw">${ringSVG(p)}<span>${p}%</span></div></div>
  </div>
  <div class="shmini" id="shm" aria-hidden="true"><div><b>${s.name}</b><span class="pc">${p}%</span></div></div>
  <div class="tgrid" style="--tc:${tl.length<=5?tl.length:4}">${tl.map(k=>`<button class="tt" data-t="${k}">${ic(TI[k])}<span>${TSHORT[k]}</span>${k==='wrong'&&w?`<i class="bdg">${w}</i>`:''}</button>`).join('')}</div>
@@ -1288,7 +1298,7 @@ const mmss=ms=>{const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padSt
 function drawTimerBtn(){const b=$('#btimer');if(ST.tm){const L=ST.tm.kind==='focus'?FOCUS:BREAK;b.classList.add('run');b.innerHTML=`<svg class="i" viewBox="0 0 40 40" style="width:26px;height:26px;stroke:none">${cupSVG(left()/L*100,'#C98A3E',{steam:false,stroke:'currentColor',w:2.6}).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`}
  else{b.classList.remove('run');b.innerHTML=`<svg class="i" viewBox="0 0 40 40" style="width:26px;height:26px;stroke:none">${cupSVG(0,'none',{steam:false,stroke:'currentColor',w:2.6}).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`}}
 function sheetHTML(){if(ST.tm){const L=ST.tm.kind==='focus'?FOCUS:BREAK,f=ST.tm.kind==='focus';return`<div class="grab"></div><h3>${f?'جلسة تركيز':'استراحة'}</h3><p>${f?'الفنجان عم يفضى. ركّز لحتى يخلص.':'اشرب فنجانك، وارجع بعد شوي.'}</p><div class="bigcup" id="bc">${cupSVG(left()/L*100,'#C98A3E',{stroke:'var(--ink)',w:1.6})}</div><div class="time" id="tt">${mmss(left())}</div><div class="col"><button class="btn" id="tstop">وقّف</button></div>`}
- return`<div class="grab"></div><h3>جلسة دراسة</h3><p>25 دقيقة تركيز، وبعدها استراحة 5 دقايق</p><div class="bigcup">${cupSVG(100,'#C98A3E',{stroke:'var(--ink)',w:1.6})}</div><div class="col"><button class="btn pri" id="tgo" style="--c:var(--bean)">ابدأ الجلسة</button></div>`}
+ return`<div class="grab"></div><h3>جلسة دراسة</h3><p>25 دقيقة تركيز، وبعدها استراحة 5 دقايق</p><div class="bigcup">${cupSVG(100,'#C98A3E',{stroke:'var(--ink)',w:1.6})}</div><div class="col"><button class="btn pri" id="tgo" style="--c:var(--gold)">ابدأ الجلسة</button></div>`}
 function openSheet(html){const sh=$('#sheet');sh.innerHTML=`<div class="sbody">${html||sheetHTML()}</div>`;sh.classList.add('on');if(OV!=='sheet')openOv('sheet');bindSheet()}
 function bindSheet(){const sh=$('#sheet');const g=sh.querySelector('#tgo'),s=sh.querySelector('#tstop'),b=sh.querySelector('#tbrk'),l=sh.querySelector('#tlater');
  if(g)g.onclick=()=>{sTap();ST.tm={end:Date.now()+FOCUS,kind:'focus'};save();drawTimerBtn();sh.querySelector('.sbody').innerHTML=sheetHTML();bindSheet()};
@@ -1301,8 +1311,8 @@ $('#btimer').onclick=()=>{sTap();openSheet()};
 setInterval(()=>{if(!ST.tm)return;const L=ST.tm.kind==='focus'?FOCUS:BREAK,ms=left();drawTimerBtn();
  const tt=$('#tt');if(tt){tt.textContent=mmss(ms);$('#bc').innerHTML=cupSVG(ms/L*100,'#C98A3E',{stroke:'var(--ink)',w:1.6})}
  if(ms<=0){const f=ST.tm.kind==='focus';ST.tm=null;save();drawTimerBtn();sWin();
-  const html=f?`<div class="grab"></div><h3>خلصت الجلسة</h3><p>خذ استراحة وعبّي فنجانك</p><div class="bigcup">${cupSVG(0,'#C98A3E',{stroke:'var(--ink)',w:1.6})}</div><div class="col"><button class="btn pri" id="tbrk" style="--c:var(--bean)">ابدأ الاستراحة (5 دقايق)</button><button class="btn" id="tlater">لاحقاً</button></div>`
-   :`<div class="grab"></div><h3>خلصت الاستراحة</h3><p>فنجانك جاهز، يلا نكمّل</p><div class="bigcup">${cupSVG(100,'#C98A3E',{stroke:'var(--ink)',w:1.6})}</div><div class="col"><button class="btn pri" id="tgo" style="--c:var(--bean)">جلسة جديدة</button><button class="btn" id="tlater">لاحقاً</button></div>`;
+  const html=f?`<div class="grab"></div><h3>خلصت الجلسة</h3><p>خذ استراحة وعبّي فنجانك</p><div class="bigcup">${cupSVG(0,'#C98A3E',{stroke:'var(--ink)',w:1.6})}</div><div class="col"><button class="btn pri" id="tbrk" style="--c:var(--gold)">ابدأ الاستراحة (5 دقايق)</button><button class="btn" id="tlater">لاحقاً</button></div>`
+   :`<div class="grab"></div><h3>خلصت الاستراحة</h3><p>فنجانك جاهز، يلا نكمّل</p><div class="bigcup">${cupSVG(100,'#C98A3E',{stroke:'var(--ink)',w:1.6})}</div><div class="col"><button class="btn pri" id="tgo" style="--c:var(--gold)">جلسة جديدة</button><button class="btn" id="tlater">لاحقاً</button></div>`;
   if(OV==='sheet'){$('#sheet .sbody').innerHTML=html;bindSheet()}else if(!OV)openSheet(html)}},1000);
 drawTimerBtn();
 
