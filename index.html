@@ -643,7 +643,7 @@ h1,h2,.head h2,.ink-h,.sh h2,.scard h3,.sub b,.hc b{font-family:var(--hand)}
 #bgimg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(var(--bgov),var(--bgov)),url(hall.webp) center/cover no-repeat;--bgov:rgb(236 224 198/.86)}
 :root[data-theme=dark] #bgimg,:root[data-theme=golden] #bgimg{--bgov:rgb(16 10 6/.72)}
 body:has(.view[data-v=home]) #bgimg{background:linear-gradient(rgb(8 5 3/.55),rgb(8 5 3/.55)),url(stk.webp) center/cover no-repeat;filter:blur(14px) saturate(1.1);inset:-30px}
-body:has(.view[data-v=subjects]) #bgimg{background:linear-gradient(rgb(10 6 4/.5),rgb(10 6 4/.5)),url(cnd.webp) center 85%/cover no-repeat;filter:blur(16px) saturate(1.2);inset:-30px}
+body:has(.view[data-v=subjects]) #bgimg{background:linear-gradient(rgb(10 6 4/.5),rgb(10 6 4/.5)),url(cnd2.webp) center 85%/cover no-repeat;filter:blur(16px) saturate(1.2);inset:-30px}
 body:has(.view[data-v=home]),body:has(.view[data-v=subjects]){background:#120a06}
 body:has(.view[data-v=home])::before,body:has(.view[data-v=subjects])::before{display:none}
 .view[data-v=home] .hi h2,.view[data-v=home] .hi p,.view[data-v=home] .hint,.view[data-v=subjects] .head h2,.view[data-v=subjects] .head p{color:#F1E2C0!important;text-shadow:0 2px 10px #000;opacity:1}
@@ -742,7 +742,7 @@ posthog.init('phc_ok9hL5kZsa3KbGUF5PEu6JaVXykeKt3DiDW5wYTNYu7M',{api_host:'https
 
 <script>
 const STK_HOME={img:'stk.webp',w:673,h:1200,cls:'home',sp:[[2.8,12.0,13,95,38],[18.5,28.0,12,95,56],[28.2,39.4,10,95,79],[57.3,66.0,4,95,50],[66.4,74.8,2,97,50],[80.8,87.5,4,97,72]]};
-const STK_SUBS={img:'cnd.webp',w:900,h:992,cls:'cand',sp:[[10.6,19.0,19,62,40],[19.2,27.4,14,62,38],[27.4,36.3,16,62,40],[36.5,46.0,15,62,40],[46.5,58.1,27,71,49],[58.5,70.3,22,70,46]]};
+const STK_SUBS={img:'cnd2.webp',w:900,h:992,cls:'cand',sp:[[10.6,19.0,19,62,40],[19.2,27.4,14,62,38],[27.4,36.3,16,62,40],[36.5,46.0,15,62,40],[46.5,58.1,27,71,49],[58.5,70.3,22,70,46]]};
 function stackHTML(c){return`<div class="stk ${c.cls}" style="aspect-ratio:${c.w}/${c.h};--img:url(${c.img})"><div class="stkimg"></div>${c.sp.map(([y0,y1,x0,x1,lx],i)=>{const s=SUBJECTS[i];if(!s)return'';const w=x1-x0,h=y1-y0;
  return`<button class="spn" data-s="${s.id}" aria-label="${s.name}" style="--j:${i};--sc:${s.color};left:${x0}%;top:${y0}%;width:${w}%;height:${h}%;background-size:${(100/w*100).toFixed(2)}% ${(100/h*100).toFixed(2)}%;background-position:${(x0/(100-w)*100).toFixed(2)}% ${(y0/(100-h)*100).toFixed(2)}%"><span class="lbl" style="left:${(lx-x0)/w*100}%"><i class="rule"></i><b>${s.name}</b><i class="rule"></i></span></button>`}).join('')}<div class="cglow"></div></div>`}
 
